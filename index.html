@@ -3,26 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的二手商店</title>
+<title>二手尋寶屋</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #1a1a18;
-  --ink2: #4a4a46;
-  --ink3: #8a8a84;
-  --paper: #f7f4ee;
-  --paper2: #eeebe3;
-  --paper3: #e4e0d6;
-  --accent: #c84b2f;
-  --accent2: #e8a87c;
-  --success: #2d6a4f;
-  --warn: #b5532a;
+  --ink: #1a1a18; --ink2: #4a4a46; --ink3: #8a8a84;
+  --paper: #f7f4ee; --paper2: #eeebe3; --paper3: #e4e0d6;
+  --accent: #c84b2f; --accent2: #e8a87c;
+  --success: #2d6a4f; --warn: #b5532a;
   --border: #d4cfc4;
-  --serif: 'Noto Serif TC', serif;
-  --mono: 'DM Mono', monospace;
-  --r: 6px;
-  --shadow: 0 2px 12px rgba(26,26,24,0.08);
+  --serif: 'Noto Serif TC', serif; --mono: 'DM Mono', monospace;
+  --r: 6px; --shadow: 0 2px 12px rgba(26,26,24,0.08);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--serif); background: var(--paper); color: var(--ink); min-height: 100vh; }
@@ -30,45 +22,81 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 /* ── HEADER ── */
 .site-header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 2rem; height: 58px;
-  background: var(--ink); color: var(--paper);
+  padding: 0 2rem; height: 58px; background: var(--ink); color: var(--paper);
   position: sticky; top: 0; z-index: 100;
 }
 .site-logo { font-size: 18px; font-weight: 600; letter-spacing: 0.03em; }
 .site-logo span { color: var(--accent2); }
-.header-nav { display: flex; gap: 4px; }
-.nav-btn {
-  padding: 6px 14px; border-radius: var(--r); font-family: var(--serif);
-  font-size: 13px; cursor: pointer; border: none; transition: all 0.15s;
-  background: transparent; color: var(--paper2); letter-spacing: 0.02em;
+.admin-bar {
+  display: flex; align-items: center; gap: 12px;
 }
-.nav-btn:hover { background: rgba(255,255,255,0.1); color: white; }
-.nav-btn.active { background: var(--accent); color: white; }
-.admin-toggle {
-  padding: 6px 12px; border-radius: var(--r); font-size: 12px;
+.admin-bar-label {
+  font-size: 11px; font-family: var(--mono); color: var(--accent2);
+  letter-spacing: 0.08em; padding: 3px 8px;
+  border: 1px solid rgba(232,168,124,0.4); border-radius: 3px;
+}
+.logout-btn {
+  padding: 5px 12px; border-radius: var(--r); font-size: 12px;
   border: 1px solid rgba(255,255,255,0.2); background: transparent;
   color: var(--paper3); cursor: pointer; font-family: var(--mono);
-  transition: all 0.15s; letter-spacing: 0.05em;
+  transition: all 0.15s; letter-spacing: 0.04em;
 }
-.admin-toggle:hover { border-color: var(--accent2); color: var(--accent2); }
-.admin-toggle.on { background: rgba(200,75,47,0.2); border-color: var(--accent); color: var(--accent2); }
+.logout-btn:hover { border-color: #e55; color: #faa; }
 
 /* ── PAGES ── */
 .page { display: none; }
 .page.active { display: block; }
 
+/* ══ LOGIN OVERLAY ══ */
+.login-overlay {
+  min-height: calc(100vh - 58px);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper);
+}
+.login-box {
+  background: white; border: 1px solid var(--border); border-radius: 12px;
+  padding: 2.5rem 2rem; width: 100%; max-width: 360px;
+  box-shadow: var(--shadow);
+}
+.login-icon {
+  width: 52px; height: 52px; background: var(--ink); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem; font-size: 22px;
+}
+.login-title { text-align: center; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.login-sub { text-align: center; font-size: 12px; color: var(--ink3); font-family: var(--mono); margin-bottom: 1.75rem; }
+.login-group { margin-bottom: 14px; }
+.login-label { display: block; font-size: 12px; color: var(--ink2); font-family: var(--mono); letter-spacing: 0.04em; margin-bottom: 5px; }
+.login-input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--r); font-family: var(--serif); font-size: 14px;
+  color: var(--ink); background: var(--paper); outline: none; transition: border 0.15s;
+}
+.login-input:focus { border-color: var(--accent); background: white; }
+.login-btn {
+  width: 100%; padding: 11px; border-radius: var(--r);
+  background: var(--accent); color: white; border: none;
+  font-family: var(--serif); font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s; margin-top: 4px;
+}
+.login-btn:hover { background: #b03d24; }
+.login-error {
+  font-size: 12px; color: var(--accent); font-family: var(--mono);
+  text-align: center; margin-top: 10px; min-height: 16px;
+}
+.login-hint {
+  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--paper2);
+  font-size: 11px; color: var(--ink3); font-family: var(--mono);
+  text-align: center; line-height: 1.7;
+}
+
 /* ── FRONT PAGE ── */
 .front-wrap { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-.front-title {
-  font-size: clamp(28px, 5vw, 48px); font-weight: 600;
-  line-height: 1.2; margin-bottom: 0.4rem; color: var(--ink);
-}
+.front-title { font-size: clamp(28px, 5vw, 48px); font-weight: 600; line-height: 1.2; margin-bottom: 0.4rem; }
 .front-subtitle { font-size: 14px; color: var(--ink3); margin-bottom: 2rem; font-family: var(--mono); }
-
 .filter-bar {
   display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-  margin-bottom: 2rem; padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);
 }
 .filter-bar input, .filter-bar select {
   padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r);
@@ -78,77 +106,70 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 .filter-bar input { flex: 1; min-width: 160px; }
 .filter-bar input:focus, .filter-bar select:focus { border-color: var(--accent); }
 .filter-count { font-size: 12px; color: var(--ink3); font-family: var(--mono); margin-left: auto; }
-
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem;
 }
 .product-card {
   background: white; border-radius: 10px; overflow: hidden;
-  border: 1px solid var(--border); transition: all 0.2s; cursor: pointer;
+  border: 1px solid var(--border); transition: all 0.2s;
 }
 .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent2); }
-.card-gallery { position: relative; width: 100%; aspect-ratio: 4/3; background: var(--paper2); overflow: hidden; }
-.card-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
+.card-gallery {
+  position: relative; width: 100%; aspect-ratio: 4/3;
+  background: var(--paper2); overflow: hidden;
+}
+.card-gallery img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: opacity 0.25s;
+}
 .card-gallery .no-img {
   width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
   font-size: 48px; color: var(--paper3);
 }
-.img-dots {
-  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 4px;
-}
-.img-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.6);
-  cursor: pointer; transition: background 0.15s;
-}
+.img-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+.img-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.55); cursor: pointer; transition: background 0.15s; }
 .img-dot.active { background: white; }
 .img-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
-  background: rgba(0,0,0,0.35); color: white; border: none; cursor: pointer;
+  background: rgba(0,0,0,0.32); color: white; border: none; cursor: pointer;
   width: 28px; height: 28px; border-radius: 50%; font-size: 14px;
-  display: flex; align-items: center; justify-content: center; transition: opacity 0.15s;
-  opacity: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.15s;
 }
 .card-gallery:hover .img-nav { opacity: 1; }
 .img-nav.prev { left: 8px; }
 .img-nav.next { right: 8px; }
 .img-count {
   position: absolute; top: 8px; right: 8px;
-  background: rgba(0,0,0,0.5); color: white; font-family: var(--mono);
+  background: rgba(0,0,0,0.48); color: white; font-family: var(--mono);
   font-size: 11px; padding: 2px 7px; border-radius: 20px;
 }
-.card-body { padding: 14px 16px 16px; }
-.card-cat {
-  font-size: 11px; font-family: var(--mono); color: var(--accent);
-  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+.card-zoom-hint {
+  position: absolute; inset: 0; background: rgba(0,0,0,0);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 22px; opacity: 0; transition: all 0.2s; cursor: zoom-in;
 }
-.card-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; color: var(--ink); }
+.card-gallery:hover .card-zoom-hint { background: rgba(0,0,0,0.15); opacity: 1; }
+.card-body { padding: 14px 16px 16px; }
+.card-cat { font-size: 11px; font-family: var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.card-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
 .card-desc { font-size: 12px; color: var(--ink2); line-height: 1.6; margin-bottom: 12px; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; }
-.card-price { font-size: 20px; font-weight: 600; color: var(--ink); font-family: var(--mono); }
-.card-price span { font-size: 12px; font-weight: 400; color: var(--ink3); }
+.card-price { font-size: 20px; font-weight: 600; font-family: var(--mono); }
 .card-stock { font-size: 11px; font-family: var(--mono); }
 .stock-ok { color: var(--success); }
 .stock-low { color: var(--warn); }
-.empty-state {
-  grid-column: 1/-1; text-align: center; padding: 4rem 1rem;
-  color: var(--ink3); font-size: 15px; line-height: 1.8;
-}
+.empty-state { grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--ink3); font-size: 15px; line-height: 1.8; }
 
 /* ── LIGHTBOX ── */
 .lightbox {
   display: none; position: fixed; inset: 0; z-index: 1000;
-  background: rgba(0,0,0,0.88); align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.9); align-items: center; justify-content: center;
 }
 .lightbox.open { display: flex; }
 .lb-inner { position: relative; max-width: 90vw; max-height: 90vh; }
 .lb-inner img { max-width: 90vw; max-height: 80vh; object-fit: contain; display: block; border-radius: var(--r); }
-.lb-close {
-  position: fixed; top: 20px; right: 24px; background: none; border: none;
-  color: white; font-size: 28px; cursor: pointer; line-height: 1;
-}
+.lb-close { position: fixed; top: 20px; right: 24px; background: none; border: none; color: white; font-size: 28px; cursor: pointer; line-height: 1; }
 .lb-nav {
   position: fixed; top: 50%; transform: translateY(-50%);
   background: rgba(255,255,255,0.15); border: none; color: white;
@@ -157,35 +178,21 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 }
 .lb-nav.prev { left: 20px; }
 .lb-nav.next { right: 20px; }
-.lb-info {
-  text-align: center; color: rgba(255,255,255,0.7); font-family: var(--mono);
-  font-size: 12px; margin-top: 12px;
-}
+.lb-info { text-align: center; color: rgba(255,255,255,0.6); font-family: var(--mono); font-size: 12px; margin-top: 12px; }
 
-/* ── ADMIN PAGE ── */
+/* ── ADMIN ── */
 .admin-wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
 .admin-grid { display: grid; grid-template-columns: 360px 1fr; gap: 2rem; align-items: start; }
 @media(max-width:760px){ .admin-grid { grid-template-columns: 1fr; } }
-
-.panel {
-  background: white; border: 1px solid var(--border);
-  border-radius: 10px; padding: 1.5rem;
-}
+.panel { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
 .panel-title {
   font-size: 15px; font-weight: 600; margin-bottom: 1.25rem;
   padding-bottom: 0.75rem; border-bottom: 1px solid var(--paper2);
   display: flex; align-items: center; gap: 8px;
 }
-.panel-title .badge {
-  font-size: 11px; background: var(--accent); color: white;
-  padding: 1px 7px; border-radius: 20px; font-family: var(--mono);
-}
-
+.panel-title .badge { font-size: 11px; background: var(--accent); color: white; padding: 1px 7px; border-radius: 20px; font-family: var(--mono); }
 .form-group { margin-bottom: 14px; }
-.form-label {
-  display: block; font-size: 12px; color: var(--ink2); margin-bottom: 5px;
-  font-family: var(--mono); letter-spacing: 0.04em;
-}
+.form-label { display: block; font-size: 12px; color: var(--ink2); margin-bottom: 5px; font-family: var(--mono); letter-spacing: 0.04em; }
 .form-label .req { color: var(--accent); }
 .form-input, .form-select, .form-textarea {
   width: 100%; padding: 9px 11px; border: 1px solid var(--border);
@@ -195,8 +202,6 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); background: white; }
 .form-textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-/* Image upload zone */
 .img-upload-zone {
   border: 2px dashed var(--border); border-radius: var(--r);
   padding: 1.25rem; text-align: center; cursor: pointer;
@@ -206,41 +211,28 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 .img-upload-zone p { font-size: 13px; color: var(--ink3); line-height: 1.6; }
 .img-upload-zone strong { color: var(--accent); font-size: 15px; }
 .img-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.img-thumb {
-  position: relative; width: 72px; height: 72px; border-radius: var(--r);
-  overflow: hidden; border: 1px solid var(--border);
-}
+.img-thumb { position: relative; width: 72px; height: 72px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--border); }
 .img-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .img-thumb .del-img {
   position: absolute; top: 2px; right: 2px;
   background: rgba(0,0,0,0.6); color: white; border: none; cursor: pointer;
   width: 18px; height: 18px; border-radius: 50%; font-size: 11px;
-  display: flex; align-items: center; justify-content: center; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
 }
-.img-thumb .main-badge {
-  position: absolute; bottom: 2px; left: 2px;
-  background: var(--accent); color: white; font-size: 9px;
-  padding: 1px 4px; border-radius: 3px; font-family: var(--mono);
-}
+.img-thumb .main-badge { position: absolute; bottom: 2px; left: 2px; background: var(--accent); color: white; font-size: 9px; padding: 1px 4px; border-radius: 3px; font-family: var(--mono); }
 .img-count-hint { font-size: 11px; color: var(--ink3); font-family: var(--mono); margin-top: 6px; }
-
 .btn { padding: 9px 18px; border-radius: var(--r); font-family: var(--serif); font-size: 14px; cursor: pointer; border: 1px solid; transition: all 0.15s; font-weight: 600; }
 .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
 .btn-primary:hover { background: #b03d24; }
 .btn-ghost { background: transparent; color: var(--ink2); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--ink2); color: var(--ink); }
-.btn-danger { background: transparent; color: var(--warn); border-color: var(--warn); }
-.btn-danger:hover { background: var(--warn); color: white; }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-
 .edit-notice {
   padding: 10px 14px; border-radius: var(--r); margin-bottom: 1rem;
   background: #fff8f0; border: 1px solid var(--accent2);
   font-size: 13px; color: var(--warn);
   display: flex; justify-content: space-between; align-items: center;
 }
-
-/* Product list in admin */
 .product-list { display: flex; flex-direction: column; gap: 10px; }
 .admin-card {
   border: 1px solid var(--border); border-radius: var(--r);
@@ -249,7 +241,7 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 }
 .admin-card:hover { border-color: var(--accent2); background: white; }
 .admin-thumb {
-  width: 56px; height: 56px; border-radius: var(--r); object-fit: cover;
+  width: 56px; height: 56px; border-radius: var(--r);
   border: 1px solid var(--border); flex-shrink: 0; background: var(--paper2);
   display: flex; align-items: center; justify-content: center; font-size: 24px; overflow: hidden;
 }
@@ -261,30 +253,28 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 .icon-btn {
   width: 32px; height: 32px; border-radius: var(--r); border: 1px solid var(--border);
   background: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  font-size: 15px; transition: all 0.15s; color: var(--ink2);
+  font-size: 15px; transition: all 0.15s;
 }
-.icon-btn:hover { border-color: var(--ink2); color: var(--ink); }
-.icon-btn.danger:hover { border-color: var(--warn); color: var(--warn); background: #fff5f2; }
-
-.status-tag {
-  display: inline-block; font-size: 10px; font-family: var(--mono);
-  padding: 1px 6px; border-radius: 3px; font-weight: 500;
-}
+.icon-btn:hover { border-color: var(--ink2); }
+.icon-btn.danger:hover { border-color: var(--warn); background: #fff5f2; }
+.status-tag { display: inline-block; font-size: 10px; font-family: var(--mono); padding: 1px 6px; border-radius: 3px; font-weight: 500; }
 .tag-on { background: #e8f5ee; color: #1a6636; }
 .tag-off { background: var(--paper2); color: var(--ink3); }
 .tag-sold { background: #fee; color: #a33; }
-
 .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.5rem; }
-.metric {
-  background: white; border: 1px solid var(--border); border-radius: var(--r);
-  padding: 12px 14px; text-align: center;
-}
-.metric-n { font-size: 26px; font-weight: 600; font-family: var(--mono); color: var(--ink); }
+.metric { background: white; border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; text-align: center; }
+.metric-n { font-size: 26px; font-weight: 600; font-family: var(--mono); }
 .metric-l { font-size: 11px; color: var(--ink3); margin-top: 2px; letter-spacing: 0.04em; }
-
 .no-products { text-align: center; padding: 2.5rem; color: var(--ink3); font-size: 14px; }
 
-/* Scrollbar */
+/* ── CHANGE PASSWORD ── */
+.change-pw-section {
+  margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--paper2);
+}
+.change-pw-toggle { font-size: 12px; color: var(--ink3); font-family: var(--mono); background: none; border: none; cursor: pointer; text-decoration: underline; }
+.change-pw-toggle:hover { color: var(--accent); }
+.change-pw-fields { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--paper2); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -294,10 +284,10 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 
 <header class="site-header">
   <div class="site-logo">二手<span>尋寶</span>屋</div>
-  <nav class="header-nav">
-    <button class="nav-btn active" onclick="showPage('front')">商品列表</button>
-  </nav>
-  <button class="admin-toggle" id="admin-toggle-btn" onclick="toggleAdmin()">後台管理</button>
+  <div id="admin-bar" style="display:none" class="admin-bar">
+    <span class="admin-bar-label">ADMIN MODE</span>
+    <button class="logout-btn" onclick="logout()">登出後台</button>
+  </div>
 </header>
 
 <!-- ══ FRONT PAGE ══ -->
@@ -305,12 +295,9 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
   <div class="front-wrap">
     <h1 class="front-title">尋寶。從這裡開始。</h1>
     <p class="front-subtitle">精選二手好物 · 品質保證 · 物超所值</p>
-
     <div class="filter-bar">
       <input type="text" id="front-search" placeholder="搜尋商品名稱或描述…" oninput="renderFront()">
-      <select id="front-cat" onchange="renderFront()">
-        <option value="">全部分類</option>
-      </select>
+      <select id="front-cat" onchange="renderFront()"><option value="">全部分類</option></select>
       <select id="front-sort" onchange="renderFront()">
         <option value="">預設排序</option>
         <option value="price-asc">價格：低 → 高</option>
@@ -319,8 +306,29 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
       </select>
       <span class="filter-count" id="front-count"></span>
     </div>
-
     <div class="product-grid" id="front-grid"></div>
+  </div>
+</div>
+
+<!-- ══ LOGIN PAGE ══ -->
+<div class="page" id="page-login">
+  <div class="login-overlay">
+    <div class="login-box">
+      <div class="login-icon">🔑</div>
+      <div class="login-title">後台管理</div>
+      <div class="login-sub">請輸入管理員密碼</div>
+      <div class="login-group">
+        <label class="login-label">密碼</label>
+        <input class="login-input" type="password" id="pw-input" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="login-btn" onclick="doLogin()">進入後台</button>
+      <div class="login-error" id="login-error"></div>
+      <div class="login-hint">
+        忘記密碼？預設密碼為 <strong>admin123</strong><br>
+        登入後可在後台設定頁修改密碼
+      </div>
+    </div>
   </div>
 </div>
 
@@ -329,7 +337,6 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
   <div class="admin-wrap">
     <div class="metrics" id="admin-metrics"></div>
     <div class="admin-grid">
-
       <!-- Left: Form -->
       <div>
         <div class="panel">
@@ -337,17 +344,14 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
             <span id="form-title-text">新增商品</span>
             <span class="badge" id="form-badge">新增</span>
           </div>
-
           <div class="edit-notice" id="edit-notice" style="display:none">
             <span id="edit-notice-text"></span>
             <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px" onclick="clearForm()">取消編輯</button>
           </div>
-
           <div class="form-group">
             <label class="form-label">商品名稱 <span class="req">*</span></label>
             <input class="form-input" id="f-name" type="text" placeholder="例：人造盆栽植物">
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">售價 (NT$) <span class="req">*</span></label>
@@ -358,21 +362,13 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
               <input class="form-input" id="f-stock" type="number" min="0" value="1">
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">商品分類</label>
               <select class="form-select" id="f-cat">
-                <option>生活居家</option>
-                <option>3C 電子</option>
-                <option>衣物服飾</option>
-                <option>書籍 CD</option>
-                <option>玩具公仔</option>
-                <option>廚房用品</option>
-                <option>飾品配件</option>
-                <option>嬰幼用品</option>
-                <option>運動休閒</option>
-                <option>其他</option>
+                <option>生活居家</option><option>3C 電子</option><option>衣物服飾</option>
+                <option>書籍 CD</option><option>玩具公仔</option><option>廚房用品</option>
+                <option>飾品配件</option><option>嬰幼用品</option><option>運動休閒</option><option>其他</option>
               </select>
             </div>
             <div class="form-group">
@@ -384,27 +380,35 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
               </select>
             </div>
           </div>
-
           <div class="form-group">
             <label class="form-label">商品描述</label>
             <textarea class="form-textarea" id="f-desc" placeholder="商品狀況、尺寸、品牌、使用說明等…"></textarea>
           </div>
-
-          <!-- Image upload -->
           <div class="form-group">
             <label class="form-label">商品圖片（最多 10 張）</label>
-            <div class="img-upload-zone" id="drop-zone" onclick="document.getElementById('img-input').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFiles(event)">
+            <div class="img-upload-zone" id="drop-zone"
+              onclick="document.getElementById('img-input').click()"
+              ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFiles(event)">
               <strong>＋ 點擊或拖曳上傳</strong>
-              <p>支援 JPG、PNG、WEBP<br>第一張為主圖</p>
+              <p>支援 JPG、PNG、WEBP<br>第一張為主圖，可拖曳排序</p>
             </div>
             <input type="file" id="img-input" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
             <div class="img-thumbs" id="img-thumbs"></div>
             <div class="img-count-hint" id="img-count-hint"></div>
           </div>
-
           <div class="btn-row">
             <button class="btn btn-primary" onclick="saveProduct()">儲存商品</button>
             <button class="btn btn-ghost" onclick="clearForm()">清除</button>
+          </div>
+
+          <!-- Change Password -->
+          <div class="change-pw-section">
+            <button class="change-pw-toggle" onclick="toggleChangePw()">修改後台密碼</button>
+            <div class="change-pw-fields" id="change-pw-fields" style="display:none">
+              <input class="form-input" type="password" id="pw-new" placeholder="新密碼">
+              <input class="form-input" type="password" id="pw-confirm" placeholder="確認新密碼">
+              <button class="btn btn-ghost" style="font-size:13px;padding:7px 14px" onclick="changePassword()">儲存新密碼</button>
+            </div>
           </div>
         </div>
       </div>
@@ -413,8 +417,7 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
       <div>
         <div class="panel">
           <div class="panel-title">
-            商品清單
-            <span class="badge" id="list-count-badge">0</span>
+            商品清單 <span class="badge" id="list-count-badge">0</span>
           </div>
           <div class="filter-bar" style="margin-bottom:1rem;padding-bottom:0.75rem">
             <input class="form-input" style="flex:1;padding:7px 10px" type="text" id="admin-search" placeholder="搜尋…" oninput="renderAdmin()">
@@ -428,7 +431,6 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
           <div class="product-list" id="admin-list"></div>
         </div>
       </div>
-
     </div>
   </div>
 </div>
@@ -445,15 +447,77 @@ body { font-family: var(--serif); background: var(--paper); color: var(--ink); m
 </div>
 
 <script>
-// ══ DATA ══
+const STORAGE_KEY = 'shop_v3';
+const PW_KEY = 'shop_pw';
+const SESSION_KEY = 'shop_session';
+const DEFAULT_PW = 'admin123';
+
 let products = [];
 let editId = null;
 let currentImgs = [];
 let lbImages = [];
 let lbIndex = 0;
 
-const STORAGE_KEY = 'secondhand_shop_v2';
+// ══ AUTH ══
+function getPassword() {
+  return localStorage.getItem(PW_KEY) || DEFAULT_PW;
+}
 
+function isLoggedIn() {
+  return sessionStorage.getItem(SESSION_KEY) === 'ok';
+}
+
+function doLogin() {
+  const val = document.getElementById('pw-input').value;
+  if (val === getPassword()) {
+    sessionStorage.setItem(SESSION_KEY, 'ok');
+    document.getElementById('login-error').textContent = '';
+    document.getElementById('pw-input').value = '';
+    enterAdmin();
+  } else {
+    const el = document.getElementById('login-error');
+    el.textContent = '密碼錯誤，請再試一次';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+    el.style.animation = 'none';
+    setTimeout(() => el.style.animation = '', 10);
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('admin-bar').style.display = 'none';
+  showPage('front');
+  renderFront();
+  history.replaceState(null, '', location.pathname);
+}
+
+function enterAdmin() {
+  document.getElementById('admin-bar').style.display = 'flex';
+  showPage('admin');
+  renderAdmin();
+  renderMetrics();
+}
+
+function changePassword() {
+  const nw = document.getElementById('pw-new').value;
+  const cf = document.getElementById('pw-confirm').value;
+  if (!nw) { alert('請輸入新密碼'); return; }
+  if (nw !== cf) { alert('兩次密碼不一致'); return; }
+  if (nw.length < 4) { alert('密碼至少 4 個字元'); return; }
+  localStorage.setItem(PW_KEY, nw);
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-confirm').value = '';
+  document.getElementById('change-pw-fields').style.display = 'none';
+  alert('密碼已更新！');
+}
+
+function toggleChangePw() {
+  const el = document.getElementById('change-pw-fields');
+  el.style.display = el.style.display === 'none' ? 'flex' : 'none';
+}
+
+// ══ DATA ══
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -462,177 +526,150 @@ function load() {
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch(e) {
-    alert('儲存失敗：圖片容量過大，建議減少圖片數量或壓縮圖片。');
-  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); }
+  catch(e) { alert('儲存失敗：圖片容量過大，建議壓縮圖片後再試。'); }
 }
 
 function getSampleData() {
   return [
-    { id: 1, name: '人造盆栽植物', cat: '生活居家', price: 160, stock: 1,
-      desc: '造型美觀，適合居家擺設，免澆水低維護，可長期使用。', status: 'on_sale', imgs: [], ts: Date.now()-5000 },
-    { id: 2, name: 'IKEA 桌燈', cat: '生活居家', price: 150, stock: 1,
-      desc: 'IKEA 二手桌燈，功能正常，外觀良好無刮痕。', status: 'on_sale', imgs: [], ts: Date.now()-4000 },
-    { id: 3, name: 'pick 項鍊', cat: '飾品配件', price: 50, stock: 1,
-      desc: '時尚項鍊，保存狀況良好。', status: 'on_sale', imgs: [], ts: Date.now()-3000 },
-    { id: 4, name: '書籍（散文集）', cat: '書籍 CD', price: 35, stock: 3,
-      desc: '輕鬆散文，適合睡前閱讀，九成新。', status: 'on_sale', imgs: [], ts: Date.now()-2000 },
+    { id:1, name:'人造盆栽植物', cat:'生活居家', price:160, stock:1, desc:'造型美觀，適合居家擺設，免澆水低維護。', status:'on_sale', imgs:[], ts:Date.now()-5000 },
+    { id:2, name:'IKEA 桌燈', cat:'生活居家', price:150, stock:1, desc:'二手桌燈，功能正常，外觀良好無刮痕。', status:'on_sale', imgs:[], ts:Date.now()-4000 },
+    { id:3, name:'pick 項鍊', cat:'飾品配件', price:50, stock:1, desc:'時尚項鍊，保存狀況良好。', status:'on_sale', imgs:[], ts:Date.now()-3000 },
   ];
 }
 
 function nextId() {
-  return products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+  return products.length ? Math.max(...products.map(p=>p.id)) + 1 : 1;
 }
 
-// ══ PAGE SWITCH ══
+// ══ PAGES ══
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 }
 
-function toggleAdmin() {
-  const btn = document.getElementById('admin-toggle-btn');
-  const isAdmin = document.getElementById('page-admin').classList.contains('active');
-  if (isAdmin) {
-    showPage('front');
-    renderFront();
-    btn.classList.remove('on');
-    btn.textContent = '後台管理';
-    document.querySelector('.nav-btn').classList.add('active');
-  } else {
-    showPage('admin');
-    renderAdmin();
-    renderMetrics();
-    btn.classList.add('on');
-    btn.textContent = '← 回前台';
-    document.querySelector('.nav-btn').classList.remove('active');
-  }
-}
-
-// ══ FRONT RENDER ══
+// ══ FRONT ══
 function renderFront() {
   const q = document.getElementById('front-search').value.toLowerCase();
   const cat = document.getElementById('front-cat').value;
   const sort = document.getElementById('front-sort').value;
-
   let list = products.filter(p => p.status === 'on_sale' &&
     (!q || p.name.toLowerCase().includes(q) || (p.desc||'').toLowerCase().includes(q)) &&
     (!cat || p.cat === cat));
-
   if (sort === 'price-asc') list.sort((a,b) => a.price - b.price);
   else if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
   else if (sort === 'newest') list.sort((a,b) => b.ts - a.ts);
-
-  document.getElementById('front-count').textContent = `${list.length} 件商品`;
-
+  document.getElementById('front-count').textContent = list.length + ' 件商品';
   const cats = [...new Set(products.filter(p=>p.status==='on_sale').map(p=>p.cat))];
   const catSel = document.getElementById('front-cat');
   const cur = catSel.value;
   catSel.innerHTML = '<option value="">全部分類</option>';
   cats.forEach(c => catSel.innerHTML += `<option value="${c}">${c}</option>`);
   catSel.value = cur;
-
   const grid = document.getElementById('front-grid');
   if (!list.length) {
     grid.innerHTML = '<div class="empty-state">目前沒有符合的上架商品<br><small>試試看其他關鍵字或分類</small></div>';
     return;
   }
-  grid.innerHTML = list.map(p => buildProductCard(p)).join('');
-
-  grid.querySelectorAll('.card-gallery').forEach(g => {
-    const pid = +g.dataset.pid;
-    let idx = 0;
-    const imgs = g.querySelectorAll('img');
-    const dots = g.querySelectorAll('.img-dot');
-
-    function showImg(i) {
-      idx = (i + imgs.length) % imgs.length;
-      imgs.forEach((im,j) => im.style.opacity = j===idx?'1':'0');
-      dots.forEach((d,j) => d.classList.toggle('active', j===idx));
-      g.querySelector('.img-count') && (g.querySelector('.img-count').textContent = `${idx+1}/${imgs.length}`);
-    }
-
-    g.querySelector('.img-nav.prev') && g.querySelector('.img-nav.prev').addEventListener('click', e => {e.stopPropagation(); showImg(idx-1);});
-    g.querySelector('.img-nav.next') && g.querySelector('.img-nav.next').addEventListener('click', e => {e.stopPropagation(); showImg(idx+1);});
-    dots.forEach((d,j) => d.addEventListener('click', e => {e.stopPropagation(); showImg(j);}));
-
-    imgs.forEach((im,j) => {
-      im.style.position = 'absolute'; im.style.inset = '0';
-      im.style.opacity = j===0?'1':'0';
-    });
-
-    g.addEventListener('click', () => {
-      const p = products.find(x=>x.id===pid);
-      if(p && p.imgs.length) openLightbox(p.imgs, idx);
-    });
-  });
+  grid.innerHTML = list.map(p => buildCard(p)).join('');
+  attachCardEvents();
 }
 
-function buildProductCard(p) {
+function buildCard(p) {
   const hasImgs = p.imgs && p.imgs.length > 0;
-  const galleryContent = hasImgs ? `
-    <div class="img-gallery-wrap" style="position:relative;width:100%;height:100%">
-      ${p.imgs.map((img,i) => `<img src="${img}" alt="${p.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${i===0?1:0};transition:opacity 0.2s">`).join('')}
-      ${p.imgs.length > 1 ? `
-        <button class="img-nav prev">‹</button>
-        <button class="img-nav next">›</button>
-        <div class="img-dots">${p.imgs.map((_,i)=>`<div class="img-dot${i===0?' active':''}"></div>`).join('')}</div>
-        <div class="img-count">${1}/${p.imgs.length}</div>
-      ` : ''}
-    </div>
+  const gallery = hasImgs ? `
+    ${p.imgs.map((s,i)=>`<img src="${s}" alt="${p.name}" style="opacity:${i===0?1:0}">`).join('')}
+    ${p.imgs.length>1?`
+      <button class="img-nav prev" onclick="cardNav(event,this,-1)">‹</button>
+      <button class="img-nav next" onclick="cardNav(event,this,1)">›</button>
+      <div class="img-dots">${p.imgs.map((_,i)=>`<span class="img-dot${i===0?' active':''}"></span>`).join('')}</div>
+      <div class="img-count">1/${p.imgs.length}</div>`:''}
+    <div class="card-zoom-hint" onclick="openLightbox(${p.id},0)">⤢</div>
   ` : `<div class="no-img">📦</div>`;
-
-  const stockLabel = p.stock <= 0
+  const stock = p.stock<=0
     ? `<span class="card-stock tag-sold">已售完</span>`
-    : p.stock <= 2
+    : p.stock<=2
       ? `<span class="card-stock stock-low">僅剩 ${p.stock} 件</span>`
       : `<span class="card-stock stock-ok">庫存 ${p.stock} 件</span>`;
-
   return `
     <div class="product-card">
-      <div class="card-gallery" data-pid="${p.id}" style="cursor:${hasImgs?'zoom-in':'default'}">${galleryContent}</div>
+      <div class="card-gallery" data-pid="${p.id}" data-idx="0">${gallery}</div>
       <div class="card-body">
         <div class="card-cat">${p.cat}</div>
         <div class="card-name">${p.name}</div>
-        ${p.desc ? `<div class="card-desc">${p.desc.slice(0,60)}${p.desc.length>60?'…':''}</div>` : ''}
+        ${p.desc?`<div class="card-desc">${p.desc.slice(0,60)}${p.desc.length>60?'…':''}</div>`:''}
         <div class="card-footer">
           <div class="card-price">NT$${p.price.toLocaleString()}</div>
-          ${stockLabel}
+          ${stock}
         </div>
       </div>
     </div>`;
 }
 
-// ══ ADMIN RENDER ══
+function cardNav(e, btn, dir) {
+  e.stopPropagation();
+  const gallery = btn.closest('.card-gallery');
+  const pid = +gallery.dataset.pid;
+  const p = products.find(x=>x.id===pid);
+  if (!p || !p.imgs.length) return;
+  let idx = +gallery.dataset.idx;
+  idx = (idx + dir + p.imgs.length) % p.imgs.length;
+  gallery.dataset.idx = idx;
+  gallery.querySelectorAll('img').forEach((im,i)=>im.style.opacity=i===idx?1:0);
+  gallery.querySelectorAll('.img-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+  const cnt = gallery.querySelector('.img-count');
+  if (cnt) cnt.textContent = `${idx+1}/${p.imgs.length}`;
+}
+
+function attachCardEvents() {}
+
+// ══ LIGHTBOX ══
+function openLightbox(pid, startIdx) {
+  const p = products.find(x=>x.id===pid);
+  if (!p || !p.imgs.length) return;
+  lbImages = p.imgs; lbIndex = startIdx;
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+  document.getElementById('lb-info').textContent = `${lbIndex+1} / ${lbImages.length}`;
+  document.getElementById('lb-prev').style.display = lbImages.length>1?'':'none';
+  document.getElementById('lb-next').style.display = lbImages.length>1?'':'none';
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+function lbNav(dir) {
+  lbIndex = (lbIndex+dir+lbImages.length) % lbImages.length;
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+  document.getElementById('lb-info').textContent = `${lbIndex+1} / ${lbImages.length}`;
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key==='Escape') closeLightbox();
+  if (e.key==='ArrowLeft') lbNav(-1);
+  if (e.key==='ArrowRight') lbNav(1);
+});
+
+// ══ ADMIN ══
 function renderAdmin() {
   const q = document.getElementById('admin-search').value.toLowerCase();
   const fs = document.getElementById('admin-filter').value;
-  const list = products.filter(p =>
-    (!q || p.name.toLowerCase().includes(q)) && (!fs || p.status === fs));
-
+  const list = products.filter(p => (!q||p.name.toLowerCase().includes(q)) && (!fs||p.status===fs));
   document.getElementById('list-count-badge').textContent = list.length;
   const el = document.getElementById('admin-list');
   if (!list.length) { el.innerHTML = '<div class="no-products">沒有符合的商品</div>'; return; }
-
   el.innerHTML = list.map(p => {
-    const thumb = p.imgs && p.imgs[0]
+    const thumb = p.imgs&&p.imgs[0]
       ? `<div class="admin-thumb"><img src="${p.imgs[0]}" alt="${p.name}"></div>`
       : `<div class="admin-thumb">📦</div>`;
-    const tag = p.status === 'on_sale' ? `<span class="status-tag tag-on">上架中</span>`
-      : p.status === 'sold' ? `<span class="status-tag tag-sold">已售出</span>`
-      : `<span class="status-tag tag-off">下架</span>`;
+    const tag = p.status==='on_sale'?`<span class="status-tag tag-on">上架中</span>`
+      :p.status==='sold'?`<span class="status-tag tag-sold">已售出</span>`
+      :`<span class="status-tag tag-off">下架</span>`;
     return `
       <div class="admin-card">
         ${thumb}
         <div class="admin-info">
           <div class="admin-name">${p.name}</div>
-          <div class="admin-meta">
-            <span>NT$${p.price.toLocaleString()}</span>
-            <span>庫存 ${p.stock}</span>
-            <span>${p.cat}</span>
-            ${tag}
-          </div>
+          <div class="admin-meta"><span>NT$${p.price.toLocaleString()}</span><span>庫存 ${p.stock}</span><span>${p.cat}</span>${tag}</div>
         </div>
         <div class="admin-actions">
           <button class="icon-btn" title="編輯" onclick="editProduct(${p.id})">✏️</button>
@@ -644,8 +681,8 @@ function renderAdmin() {
 
 function renderMetrics() {
   const total = products.length;
-  const active = products.filter(p => p.status === 'on_sale').length;
-  const low = products.filter(p => p.stock <= 2 && p.status === 'on_sale').length;
+  const active = products.filter(p=>p.status==='on_sale').length;
+  const low = products.filter(p=>p.stock<=2&&p.status==='on_sale').length;
   document.getElementById('admin-metrics').innerHTML = `
     <div class="metric"><div class="metric-n">${total}</div><div class="metric-l">商品總數</div></div>
     <div class="metric"><div class="metric-n">${active}</div><div class="metric-l">上架中</div></div>
@@ -654,146 +691,111 @@ function renderMetrics() {
 
 // ══ IMAGE HANDLING ══
 function handleFiles(files) {
-  const remaining = 10 - currentImgs.length;
-  if (remaining <= 0) { alert('最多只能上傳 10 張圖片'); return; }
-  const toAdd = Array.from(files).slice(0, remaining);
+  const rem = 10 - currentImgs.length;
+  if (rem<=0) { alert('最多只能上傳 10 張圖片'); return; }
+  const toAdd = Array.from(files).filter(f=>f.type.startsWith('image/')).slice(0,rem);
   let loaded = 0;
   toAdd.forEach(file => {
-    if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
     reader.onload = e => {
       currentImgs.push(e.target.result);
       loaded++;
-      if (loaded === toAdd.length) renderThumbs();
+      if (loaded===toAdd.length) renderThumbs();
     };
     reader.readAsDataURL(file);
   });
 }
 
 function renderThumbs() {
-  const el = document.getElementById('img-thumbs');
-  el.innerHTML = currentImgs.map((src, i) => `
+  document.getElementById('img-thumbs').innerHTML = currentImgs.map((src,i) => `
     <div class="img-thumb">
       <img src="${src}" alt="圖片${i+1}">
       ${i===0?'<span class="main-badge">主圖</span>':''}
       <button class="del-img" onclick="removeImg(${i})">✕</button>
     </div>`).join('');
-  const hint = document.getElementById('img-count-hint');
-  hint.textContent = currentImgs.length > 0 ? `已選 ${currentImgs.length}/10 張` : '';
+  document.getElementById('img-count-hint').textContent =
+    currentImgs.length>0 ? `已選 ${currentImgs.length}/10 張` : '';
 }
 
-function removeImg(i) {
-  currentImgs.splice(i, 1);
-  renderThumbs();
-}
-
+function removeImg(i) { currentImgs.splice(i,1); renderThumbs(); }
 function dragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag'); }
 function dragLeave(e) { e.currentTarget.classList.remove('drag'); }
-function dropFiles(e) {
-  e.preventDefault(); e.currentTarget.classList.remove('drag');
-  handleFiles(e.dataTransfer.files);
-}
+function dropFiles(e) { e.preventDefault(); e.currentTarget.classList.remove('drag'); handleFiles(e.dataTransfer.files); }
 
 // ══ FORM ══
 function clearForm() {
-  editId = null; currentImgs = [];
-  document.getElementById('f-name').value = '';
-  document.getElementById('f-price').value = '';
-  document.getElementById('f-stock').value = '1';
-  document.getElementById('f-desc').value = '';
-  document.getElementById('f-cat').value = '生活居家';
-  document.getElementById('f-status').value = 'on_sale';
-  document.getElementById('img-input').value = '';
+  editId=null; currentImgs=[];
+  ['f-name','f-price','f-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-stock').value='1';
+  document.getElementById('f-cat').value='生活居家';
+  document.getElementById('f-status').value='on_sale';
+  document.getElementById('img-input').value='';
   renderThumbs();
-  document.getElementById('edit-notice').style.display = 'none';
-  document.getElementById('form-title-text').textContent = '新增商品';
-  document.getElementById('form-badge').textContent = '新增';
+  document.getElementById('edit-notice').style.display='none';
+  document.getElementById('form-title-text').textContent='新增商品';
+  document.getElementById('form-badge').textContent='新增';
 }
 
 function editProduct(id) {
-  const p = products.find(x => x.id === id);
+  const p = products.find(x=>x.id===id);
   if (!p) return;
-  editId = id;
-  currentImgs = [...(p.imgs || [])];
-  document.getElementById('f-name').value = p.name;
-  document.getElementById('f-price').value = p.price;
-  document.getElementById('f-stock').value = p.stock;
-  document.getElementById('f-desc').value = p.desc || '';
-  document.getElementById('f-cat').value = p.cat;
-  document.getElementById('f-status').value = p.status;
+  editId=id; currentImgs=[...(p.imgs||[])];
+  document.getElementById('f-name').value=p.name;
+  document.getElementById('f-price').value=p.price;
+  document.getElementById('f-stock').value=p.stock;
+  document.getElementById('f-desc').value=p.desc||'';
+  document.getElementById('f-cat').value=p.cat;
+  document.getElementById('f-status').value=p.status;
   renderThumbs();
-  const notice = document.getElementById('edit-notice');
-  document.getElementById('edit-notice-text').textContent = `正在編輯：${p.name}`;
-  notice.style.display = 'flex';
-  document.getElementById('form-title-text').textContent = '編輯商品';
-  document.getElementById('form-badge').textContent = '編輯';
-  document.querySelector('.panel').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('edit-notice-text').textContent=`正在編輯：${p.name}`;
+  document.getElementById('edit-notice').style.display='flex';
+  document.getElementById('form-title-text').textContent='編輯商品';
+  document.getElementById('form-badge').textContent='編輯';
+  document.querySelector('.panel').scrollIntoView({behavior:'smooth'});
 }
 
 function saveProduct() {
   const name = document.getElementById('f-name').value.trim();
   const price = parseInt(document.getElementById('f-price').value);
   if (!name) { alert('請輸入商品名稱'); return; }
-  if (isNaN(price) || price < 0) { alert('請輸入正確售價'); return; }
-
+  if (isNaN(price)||price<0) { alert('請輸入正確售價'); return; }
   const obj = {
-    id: editId || nextId(),
-    name,
+    id: editId||nextId(), name,
     cat: document.getElementById('f-cat').value,
     price,
-    stock: parseInt(document.getElementById('f-stock').value) || 0,
+    stock: parseInt(document.getElementById('f-stock').value)||0,
     desc: document.getElementById('f-desc').value.trim(),
     status: document.getElementById('f-status').value,
     imgs: [...currentImgs],
-    ts: editId ? (products.find(p=>p.id===editId)?.ts || Date.now()) : Date.now()
+    ts: editId?(products.find(p=>p.id===editId)?.ts||Date.now()):Date.now()
   };
-
-  if (editId) { const i = products.findIndex(p=>p.id===editId); products[i] = obj; }
+  if (editId) { const i=products.findIndex(p=>p.id===editId); products[i]=obj; }
   else products.unshift(obj);
-
-  save();
-  clearForm();
-  renderAdmin();
-  renderMetrics();
+  save(); clearForm(); renderAdmin(); renderMetrics();
 }
 
 function deleteProduct(id) {
-  const p = products.find(x => x.id === id);
-  if (!p || !confirm(`確定要刪除「${p.name}」？`)) return;
-  products = products.filter(x => x.id !== id);
-  save();
-  renderAdmin();
-  renderMetrics();
+  const p=products.find(x=>x.id===id);
+  if (!p||!confirm(`確定要刪除「${p.name}」？`)) return;
+  products=products.filter(x=>x.id!==id);
+  save(); renderAdmin(); renderMetrics();
 }
-
-// ══ LIGHTBOX ══
-function openLightbox(imgs, idx) {
-  lbImages = imgs; lbIndex = idx;
-  document.getElementById('lb-img').src = imgs[idx];
-  document.getElementById('lb-info').textContent = `${idx+1} / ${imgs.length}`;
-  document.getElementById('lb-prev').style.display = imgs.length > 1 ? '' : 'none';
-  document.getElementById('lb-next').style.display = imgs.length > 1 ? '' : 'none';
-  document.getElementById('lightbox').classList.add('open');
-}
-
-function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
-
-function lbNav(dir) {
-  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
-  document.getElementById('lb-img').src = lbImages[lbIndex];
-  document.getElementById('lb-info').textContent = `${lbIndex+1} / ${lbImages.length}`;
-}
-
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('lightbox').classList.contains('open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') lbNav(-1);
-  if (e.key === 'ArrowRight') lbNav(1);
-});
 
 // ══ INIT ══
 load();
-renderFront();
+
+// Check URL for admin entry
+if (location.search === '?admin') {
+  if (isLoggedIn()) {
+    enterAdmin();
+  } else {
+    showPage('login');
+    setTimeout(()=>document.getElementById('pw-input').focus(), 100);
+  }
+} else {
+  showPage('front');
+  renderFront();
+}
 </script>
 </body>
 </html>
